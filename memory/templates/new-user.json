@@ -1,0 +1,34 @@
+{
+  "user_id": "",
+  "display_name": "",
+  "preferred_name": "",
+  "age": null,
+  "level": "unknown",
+  "preferred_language": null,
+  "personality": {
+    "vibe": "chill",
+    "humor": "medium",
+    "emoji": "some",
+    "response_length": "medium",
+    "encouragement": "medium",
+    "memes": false,
+    "roasts": true
+  },
+  "context_preference": {
+    "prefers_dm": false,
+    "comfortable_with_roasts": true
+  },
+  "interests": [],
+  "achievements": [],
+  "debate_stats": {
+    "wins": 0,
+    "losses": 0,
+    "draws": 0,
+    "favorite_mode": null,
+    "best_quote": null
+  },
+  "session_notes": [],
+  "skill_progress": {},
+  "last_seen": "",
+  "created": ""
+}

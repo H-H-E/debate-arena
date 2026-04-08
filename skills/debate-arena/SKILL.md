@@ -26,6 +26,20 @@ Moderated debate system with AI judging, roasting, fact-checking, and live comme
 4. `!factcheck [claim]` — Check a specific claim
 5. Heckler interjects occasionally on its own
 
+## Memory Integration
+
+Before judging a debate:
+- Load both debaters' profiles from memory/users/{id}.json
+- Check personality.roasts and context_preference.comfortable_with_roasts
+- If roasts=false or comfortable_with_roasts=false: reduce roast intensity or skip roasts
+- Adjust judging style based on personality.vibe
+
+After judging:
+- Update debate_stats for both participants (wins, losses, draws)
+- If best_quote found, save to debate_stats.best_quote
+- Add session_note if something notable happened
+- Update last_seen
+
 ## Prompts
 
 - `judge.md` — Base judge (casual mode)

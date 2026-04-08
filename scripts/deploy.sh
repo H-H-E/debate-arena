@@ -58,11 +58,27 @@ else
 fi
 echo ""
 
+# Step: Create memory directories
+WORKSPACE="$HOME/.openclaw/agents/debate-arena/agent/workspace"
+MEMORY_DIR="$WORKSPACE/memory"
+TEMPLATE_DIR="$MEMORY_DIR/templates"
+mkdir -p "$MEMORY_DIR/users"
+mkdir -p "$TEMPLATE_DIR"
+if [ ! -f "$TEMPLATE_DIR/new-user.json" ]; then
+    cp "$(dirname "$0")/../memory/templates/new-user.json" "$TEMPLATE_DIR/" 2>/dev/null || \
+    cp "$HOME/codex-mega-git/debate-arena/memory/templates/new-user.json" "$TEMPLATE_DIR/" 2>/dev/null || \
+    echo "  ⚠️  Could not copy new-user.json template"
+fi
+echo "  ✅ Memory directories ready"
+echo ""
+
 # Step 5: Verify
 echo "🔍 Verifying..."
 openclaw channels list 2>/dev/null | grep -i discord && echo "  ✅ Discord channel" || echo "  ⚠️  Discord not configured"
 [ -f "$WORKSPACE/SOUL.md" ] && echo "  ✅ SOUL.md" || echo "  ❌ SOUL.md missing"
 [ -f "$WORKSPACE/skills/debate-arena/SKILL.md" ] && echo "  ✅ Debate skill" || echo "  ❌ Debate skill missing"
+[ -d "$WORKSPACE/memory/users" ] && echo "  ✅ Memory users dir" || echo "  ❌ Memory users dir missing"
+[ -f "$WORKSPACE/memory/templates/new-user.json" ] && echo "  ✅ User template" || echo "  ❌ User template missing"
 echo ""
 
 echo "=============================================="
