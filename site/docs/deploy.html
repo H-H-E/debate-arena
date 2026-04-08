@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deployment Guide - Poiesis Pete</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:#faf6f0;color:#3d3229;line-height:1.6}
+.container{max-width:900px;margin:0 auto;padding:2rem 1.5rem}
+nav{background:#f0e8d8;border-bottom:2px solid #d4c4a8;padding:1rem 1.5rem;position:sticky;top:0;z-index:100}
+nav .inner{max-width:900px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+nav a{color:#6b5744;text-decoration:none;font-weight:500;padding:.25rem .5rem;border-radius:4px;transition:background .2s}
+nav a:hover{background:#e8dcc8}
+nav .brand{font-weight:700;font-size:1.1rem;color:#3d3229}
+h1{font-size:2rem;color:#3d3229;margin-bottom:.5rem}
+h2{font-size:1.3rem;color:#5a4a3a;margin:2rem 0 1rem;border-bottom:2px solid #e8dcc8;padding-bottom:.5rem}
+h3{font-size:1.1rem;color:#5a4a3a;margin:1.25rem 0 .5rem}
+.subtitle{color:#7a6a5a;font-size:1.05rem;margin-bottom:1.5rem}
+.step{background:#fff;border:1px solid #e8dcc8;border-radius:8px;padding:1.25rem;margin-bottom:1rem}
+.step-num{display:inline-block;background:#5a4a3a;color:#fff;width:1.5rem;height:1.5rem;border-radius:50%;text-align:center;line-height:1.5rem;font-size:.85rem;font-weight:700;margin-right:.5rem}
+code{background:#f0e8d8;padding:.15rem .4rem;border-radius:4px;font-family:'SF Mono',Monaco,Consolas,monospace;font-size:.9rem}
+pre{background:#f0e8d8;border:1px solid #d4c4a8;border-radius:6px;padding:1rem;overflow-x:auto;margin:.75rem 0;font-family:'SF Mono',Monaco,Consolas,monospace;font-size:.85rem;line-height:1.5}
+pre code{background:none;padding:0}
+ul{margin:.5rem 0 .5rem 1.5rem}
+li{margin-bottom:.4rem}
+.warning{background:#f8f0e0;border-left:4px solid #c4a060;padding:.75rem 1rem;border-radius:0 6px 6px 0;margin:1rem 0;font-size:.95rem}
+.tip{background:#e8f4e8;border-left:4px solid #6a9a6a;padding:.75rem 1rem;border-radius:0 6px 6px 0;margin:1rem 0;font-size:.95rem}
+.trouble{background:#fff;border:1px solid #e8dcc8;border-radius:8px;padding:1rem;margin-bottom:.75rem}
+.trouble-q{font-weight:600;color:#5a4a3a}
+.trouble-a{color:#6b5744;margin-top:.25rem}
+footer{text-align:center;padding:2rem;color:#9a8a7a;font-size:.85rem;border-top:1px solid #e8dcc8;margin-top:3rem}
+@media(max-width:600px){.container{padding:1rem}h1{font-size:1.5rem}nav .inner{justify-content:center}pre{padding:.75rem;font-size:.8rem}}
+</style>
+</head>
+<body>
+<nav>
+<div class="inner">
+<span class="brand">Pete Docs</span>
+<div>
+<a href="/">Home</a>
+<a href="commands.html">Commands</a>
+<a href="vibes.html">Vibes</a>
+<a href="skills.html">Skills</a>
+<a href="deploy.html">Deploy</a>
+</div>
+</div>
+</nav>
+<div class="container">
+<h1>Deployment Guide</h1>
+<p class="subtitle">Get Poiesis Pete running on your Discord server. Local machine or Android — we've got you covered.</p>
+
+<h2>Prerequisites</h2>
+<div class="step">
+<p>Before you start, you need:</p>
+<ul>
+<li><strong>Discord Bot Token</strong> — Create a bot at <code>discord.com/developers</code>. Enable Message Content Intent.</li>
+<li><strong>OpenClaw</strong> (desktop) or <strong>AndClaw</strong> (Android) — The agent runtime that powers Pete.</li>
+<li><strong>Git</strong> — To clone the PoiesisPetecord repository.</li>
+</ul>
+</div>
+
+<h2>Desktop Setup (OpenClaw)</h2>
+<div class="step">
+<span class="step-num">1</span><strong>Install OpenClaw</strong>
+<pre><code># Follow OpenClaw installation guide for your OS
+# macOS, Linux, or Windows supported</code></pre>
+</div>
+<div class="step">
+<span class="step-num">2</span><strong>Clone the Repository</strong>
+<pre><code>git clone https://github.com/YOUR_ORG/PoiesisPetecord.git
+cd PoiesisPetecord</code></pre>
+</div>
+<div class="step">
+<span class="step-num">3</span><strong>Configure Environment</strong>
+<p>Create a <code>.env</code> file in the project root:</p>
+<pre><code>DISCORD_TOKEN=your_bot_token_here
+OPENAI_API_KEY=your_api_key_here</code></pre>
+</div>
+<div class="step">
+<span class="step-num">4</span><strong>Start Pete</strong>
+<pre><code>openclaw start</code></pre>
+<p>Pete connects to Discord and is ready to go.</p>
+</div>
+
+<h2>Android Setup (AndClaw)</h2>
+<div class="step">
+<span class="step-num">1</span><strong>Install AndClaw</strong>
+<p>Download AndClaw from the Play Store or sideload the APK. It runs the same agent runtime, optimized for Android.</p>
+</div>
+<div class="step">
+<span class="step-num">2</span><strong>Clone on Device</strong>
+<p>Use AndClaw's built-in terminal or a file manager:</p>
+<pre><code># In AndClaw terminal
+git clone https://github.com/YOUR_ORG/PoiesisPetecord.git
+cd PoiesisPetecord</code></pre>
+<div class="tip">Tip: You can also clone on a computer and transfer the folder via USB or cloud storage.</div>
+</div>
+<div class="step">
+<span class="step-num">3</span><strong>Set Environment Variables</strong>
+<p>AndClaw has a Settings panel for environment variables. Add:</p>
+<pre><code>DISCORD_TOKEN=your_bot_token_here
+OPENAI_API_KEY=your_api_key_here</code></pre>
+</div>
+<div class="step">
+<span class="step-num">4</span><strong>Start the Agent</strong>
+<p>In AndClaw, navigate to the PoiesisPetecord folder and tap "Start Agent". Pete connects and runs in the background.</p>
+<div class="warning">Android may kill background processes. Enable "Unrestricted" battery mode for AndClaw in Settings > Battery.</div>
+</div>
+
+<h2>Discord Server Setup</h2>
+<div class="step">
+<span class="step-num">1</span><strong>Create Required Channels</strong>
+<pre><code>#debate-arena    — Start and run debates
+#fact-check      — Quick claim verification
+#leaderboard     — Wins, losses, streaks, titles
+#court-records   — Archive of best debates/verdicts</code></pre>
+</div>
+<div class="step">
+<span class="step-num">2</span><strong>Invite Pete</strong>
+<p>Generate an invite link from the Discord Developer Portal with these permissions:</p>
+<ul>
+<li>Send Messages</li>
+<li>Create Public Threads</li>
+<li>Read Message History</li>
+<li>Add Reactions</li>
+<li>Manage Messages (for cleanup)</li>
+</ul>
+</div>
+<div class="step">
+<span class="step-num">3</span><strong>Test</strong>
+<p>In <code>#debate-arena</code>, try:</p>
+<pre><code>!debate "Is water wet?"
+!vibes</code></pre>
+<p>If Pete responds, you're set.</p>
+</div>
+
+<h2>Troubleshooting</h2>
+<div class="trouble">
+<p class="trouble-q">Pete doesn't respond to commands</p>
+<p class="trouble-a">Check that the bot has the "Message Content Intent" enabled in the Developer Portal. Also verify the bot has permission to send messages in the channel.</p>
+</div>
+<div class="trouble">
+<p class="trouble-q">"Invalid Token" error</p>
+<p class="trouble-a">Regenerate the bot token in the Developer Portal and update your <code>.env</code> file. Make sure there are no extra spaces or quotes around the token.</p>
+</div>
+<div class="trouble">
+<p class="trouble-q">Pete connects but crashes immediately</p>
+<p class="trouble-a">Check the logs for missing dependencies. Run <code>npm install</code> (or equivalent) in the project root. Ensure your API key is valid and has credits.</p>
+</div>
+<div class="trouble">
+<p class="trouble-q">Android: Pete stops running after a while</p>
+<p class="trouble-a">Android aggressively kills background apps. Go to Settings > Battery > AndClaw > Unrestricted. Also disable battery optimization for AndClaw.</p>
+</div>
+<div class="trouble">
+<p class="trouble-q">Debates aren't being judged correctly</p>
+<p class="trouble-a">Make sure you're using <code>!judge</code> inside the debate thread, not in the main channel. The judge reads messages from the current thread only.</p>
+</div>
+<div class="trouble">
+<p class="trouble-q">Memory files not persisting</p>
+<p class="trouble-a">Check that the <code>memory/</code> directory exists and is writable. On Android, ensure AndClaw has storage permissions.</p>
+</div>
+
+</div>
+<footer>
+Poiesis Pete Documentation &middot; Part of Poiesis Education
+</footer>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Command Reference - Poiesis Pete</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:#faf6f0;color:#3d3229;line-height:1.6}
+.container{max-width:900px;margin:0 auto;padding:2rem 1.5rem}
+nav{background:#f0e8d8;border-bottom:2px solid #d4c4a8;padding:1rem 1.5rem;position:sticky;top:0;z-index:100}
+nav .inner{max-width:900px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+nav a{color:#6b5744;text-decoration:none;font-weight:500;padding:.25rem .5rem;border-radius:4px;transition:background .2s}
+nav a:hover{background:#e8dcc8}
+nav .brand{font-weight:700;font-size:1.1rem;color:#3d3229}
+h1{font-size:2rem;color:#3d3229;margin-bottom:.5rem}
+h2{font-size:1.3rem;color:#5a4a3a;margin:2rem 0 1rem;border-bottom:2px solid #e8dcc8;padding-bottom:.5rem}
+.subtitle{color:#7a6a5a;font-size:1.05rem;margin-bottom:1.5rem}
+.cmd{background:#fff;border:1px solid #e8dcc8;border-radius:8px;padding:1rem 1.25rem;margin-bottom:.75rem}
+.cmd-name{font-family:'SF Mono',Monaco,Consolas,monospace;background:#f0e8d8;color:#5a4a3a;padding:.15rem .4rem;border-radius:4px;font-size:.9rem;font-weight:600}
+.cmd-desc{color:#6b5744;margin-top:.4rem;font-size:.95rem}
+.cmd-example{background:#faf6f0;border:1px solid #e8dcc8;border-radius:4px;padding:.5rem .75rem;margin-top:.5rem;font-family:'SF Mono',Monaco,Consolas,monospace;font-size:.85rem;color:#5a4a3a;white-space:pre-wrap}
+.tag{display:inline-block;background:#e8f0e8;color:#4a6a4a;font-size:.7rem;padding:.1rem .4rem;border-radius:10px;margin-left:.5rem;font-weight:500}
+.tag.roast{background:#f0e8e8;color:#6a4a4a}
+.tag.strict{background:#e8e8f0;color:#4a4a6a}
+.tag.chaos{background:#f0e8f0;color:#6a4a6a}
+.tag.dm{background:#f0e0d0;color:#6a5040}
+footer{text-align:center;padding:2rem;color:#9a8a7a;font-size:.85rem;border-top:1px solid #e8dcc8;margin-top:3rem}
+@media(max-width:600px){.container{padding:1rem}h1{font-size:1.5rem}nav .inner{justify-content:center}}
+</style>
+</head>
+<body>
+<nav>
+<div class="inner">
+<span class="brand">Pete Docs</span>
+<div>
+<a href="/">Home</a>
+<a href="commands.html">Commands</a>
+<a href="vibes.html">Vibes</a>
+<a href="skills.html">Skills</a>
+<a href="deploy.html">Deploy</a>
+</div>
+</div>
+</nav>
+<div class="container">
+<h1>Command Reference</h1>
+<p class="subtitle">Every command Pete recognizes. All commands start with ! in Discord.</p>
+
+<h2>Debate Commands</h2>
+<div class="cmd">
+<span class="cmd-name">!debate "topic"</span>
+<p class="cmd-desc">Start a new debate. Creates a thread with formatted topic, Side A, and Side B. Default mode is casual.</p>
+<div class="cmd-example">!debate "Is cereal soup?"
+!debate "Tabs vs spaces" mode=strict
+!debate "Batman vs Iron Man" mode=roast</div>
+</div>
+<div class="cmd">
+<span class="cmd-name">!join A</span> or <span class="cmd-name">!join B</span>
+<p class="cmd-desc">Join a side in the current debate. You can only be on one side per debate.</p>
+<div class="cmd-example">!join A
+!join B</div>
+</div>
+<div class="cmd">
+<span class="cmd-name">!judge</span>
+<p class="cmd-desc">Summon the judge to evaluate the current debate. Posts a verdict with winner, reasoning, roasts, and best line. The judge reads all messages in the debate thread.</p>
+<div class="cmd-example">!judge</div>
+</div>
+<div class="cmd">
+<span class="cmd-name">!factcheck "claim"</span>
+<p class="cmd-desc">Fact-check a specific statement. Returns verdict, confidence level (High/Medium/Low), and what would settle it.</p>
+<div class="cmd-example">!factcheck "The earth is flat"
+!factcheck "Python was created in 1991"</div>
+</div>
+<div class="cmd">
+<span class="cmd-name">!rematch</span>
+<p class="cmd-desc">Replay a previous debate topic with fresh sides. Pulls the original topic from memory.</p>
+<div class="cmd-example">!rematch</div>
+</div>
+<div class="cmd">
+<span class="cmd-name">!appeal</span>
+<p class="cmd-desc">Challenge an old verdict. The judge re-evaluates with the original arguments. Use sparingly.</p>
+<div class="cmd-example">!appeal</div>
+</div>
+
+<h2>Profile Commands</h2>
+<div class="cmd">
+<span class="cmd-name">!me</span>
+<p class="cmd-desc">Show your profile summary: name, vibe, stats, interests, and skill level.</p>
+<div class="cmd-example">!me</div>
+</div>
+<div class="cmd">
+<span class="cmd-name">!me name [value]</span>
+<p class="cmd-desc">Set your preferred display name. Pete will use this instead of your Discord username.</p>
+<div class="cmd-example">!me name Alex
+!me name "Cool Coder"</div>
+</div>
+<div class="cmd">
+<span class="cmd-name">!me age [number]</span>
+<p class="cmd-desc">Set your age. Helps Pete calibrate explanations and difficulty.</p>
+<div class="cmd-example">!me age 14</div>
+</div>
+<div class="cmd">
+<span class="cmd-name">!me lang [language]</span>
+<p class="cmd-desc">Set your preferred programming language. Pete prioritizes this in examples.</p>
+<div class="cmd-example">!me lang python
+!me lang javascript</div>
+</div>
+<div class="cmd">
+<span class="cmd-name">!me level [level]</span>
+<p class="cmd-desc">Set your skill level: beginner, intermediate, or advanced. Affects explanation depth.</p>
+<div class="cmd-example">!me level beginner
+!me level intermediate</div>
+</div>
+<div class="cmd">
+<span class="cmd-name">!me interest [topic]</span> / <span class="cmd-name">!me uninterest [topic]</span>
+<p class="cmd-desc">Add or remove interests from your profile. Used to tailor suggestions and content.</p>
+<div class="cmd-example">!me interest robotics
+!me interest game dev
+!me uninterest robotics</div>
+</div>
+
+<h2>Personality Commands</h2>
+<div class="cmd">
+<span class="cmd-name">!vibe [name]</span>
+<p class="cmd-desc">Set your personality vibe. Changes how Pete communicates with you. See vibes.html for all options.</p>
+<div class="cmd-example">!vibe chill
+!vibe drill_sergeant
+!vibe meme_lord
+!vibe professor
+!vibe roaster
+!vibe hype_man
+!vibe quiet</div>
+</div>
+<div class="cmd">
+<span class="cmd-name">!vibes</span>
+<p class="cmd-desc">List all available vibes with short descriptions.</p>
+<div class="cmd-example">!vibes</div>
+</div>
+<div class="cmd">
+<span class="cmd-name">!prefs</span>
+<p class="cmd-desc">Show your current personality settings (humor, emoji, length, encouragement, memes, roasts).</p>
+<div class="cmd-example">!prefs</div>
+</div>
+<div class="cmd">
+<span class="cmd-name">!prefs [setting] [value]</span>
+<p class="cmd-desc">Adjust individual personality settings without changing your whole vibe.</p>
+<div class="cmd-example">!prefs humor high
+!prefs emoji none
+!prefs length short
+!prefs encouragement high
+!prefs memes yes
+!prefs roasts no</div>
+</div>
+
+<h2>Privacy Commands</h2>
+<div class="cmd">
+<span class="cmd-name">!forgetme</span>
+<p class="cmd-desc">Delete your profile permanently. No confirmation, no questions asked. Your data is gone.</p>
+<div class="cmd-example">!forgetme</div>
+</div>
+
+<h2>DM-Only Commands</h2>
+<p style="color:#7a6a5a;margin-bottom:1rem;font-size:.95rem">These commands only work in direct messages with Pete. They never work in server channels.</p>
+<div class="cmd">
+<span class="cmd-name">!progress</span> <span class="tag dm">DM only</span>
+<p class="cmd-desc">Show your private stats and progress details. Includes full debate history and learning trajectory.</p>
+<div class="cmd-example">!progress</div>
+</div>
+<div class="cmd">
+<span class="cmd-name">!vent</span> <span class="tag dm">DM only</span>
+<p class="cmd-desc">Pete listens without judgment. Use when you need to talk through frustrations. Nothing shared.</p>
+<div class="cmd-example">!vent</div>
+</div>
+<div class="cmd">
+<span class="cmd-name">!help [question]</span> <span class="tag dm">DM only</span>
+<p class="cmd-desc">Ask a private question. Pete answers without posting to any server channel.</p>
+<div class="cmd-example">!help How do I fix my code?
+!help I'm stuck on this problem</div>
+</div>
+
+<h2>Stats Commands</h2>
+<div class="cmd">
+<span class="cmd-name">!achievements</span>
+<p class="cmd-desc">Show your unlocked achievements and badges. Visible in both DM and server.</p>
+<div class="cmd-example">!achievements</div>
+</div>
+
+</div>
+<footer>
+Poiesis Pete Documentation &middot; Part of Poiesis Education
+</footer>
+</body>
+</html>

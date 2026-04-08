@@ -1,6 +1,6 @@
 # Memory Schema
 
-The Debate Arena uses persistent memory to track:
+Poiesis Pete uses persistent memory to track:
 
 ## Per-User Memory
 

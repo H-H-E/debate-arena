@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personality Vibes - Poiesis Pete</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:#faf6f0;color:#3d3229;line-height:1.6}
+.container{max-width:900px;margin:0 auto;padding:2rem 1.5rem}
+nav{background:#f0e8d8;border-bottom:2px solid #d4c4a8;padding:1rem 1.5rem;position:sticky;top:0;z-index:100}
+nav .inner{max-width:900px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+nav a{color:#6b5744;text-decoration:none;font-weight:500;padding:.25rem .5rem;border-radius:4px;transition:background .2s}
+nav a:hover{background:#e8dcc8}
+nav .brand{font-weight:700;font-size:1.1rem;color:#3d3229}
+h1{font-size:2rem;color:#3d3229;margin-bottom:.5rem}
+h2{font-size:1.3rem;color:#5a4a3a;margin:2rem 0 1rem;border-bottom:2px solid #e8dcc8;padding-bottom:.5rem}
+.subtitle{color:#7a6a5a;font-size:1.05rem;margin-bottom:1.5rem}
+.vibe{background:#fff;border:1px solid #e8dcc8;border-radius:8px;padding:1.25rem;margin-bottom:1.25rem}
+.vibe-header{display:flex;align-items:center;gap:.75rem;margin-bottom:.75rem}
+.vibe-emoji{font-size:1.8rem}
+.vibe-name{font-size:1.2rem;font-weight:700;color:#3d3229}
+.vibe-desc{color:#6b5744;margin-bottom:.75rem}
+.defaults{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.75rem}
+.default-tag{background:#f0e8d8;color:#5a4a3a;font-size:.8rem;padding:.2rem .6rem;border-radius:12px}
+.example-box{background:#faf6f0;border:1px solid #e8dcc8;border-radius:6px;padding:.75rem 1rem;margin-bottom:.75rem}
+.example-label{font-size:.75rem;color:#9a8a7a;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.25rem}
+.example-text{font-style:italic;color:#5a4a3a}
+.best-for{font-size:.9rem;color:#6b5744}
+.best-for strong{color:#4a6a4a}
+.test-input{text-align:center;background:#f0e8d8;border-radius:8px;padding:1rem;margin-bottom:1.5rem;font-size:.95rem}
+.test-input strong{color:#5a4a3a}
+footer{text-align:center;padding:2rem;color:#9a8a7a;font-size:.85rem;border-top:1px solid #e8dcc8;margin-top:3rem}
+@media(max-width:600px){.container{padding:1rem}h1{font-size:1.5rem}nav .inner{justify-content:center}.defaults{justify-content:center}}
+</style>
+</head>
+<body>
+<nav>
+<div class="inner">
+<span class="brand">Pete Docs</span>
+<div>
+<a href="/">Home</a>
+<a href="commands.html">Commands</a>
+<a href="vibes.html">Vibes</a>
+<a href="skills.html">Skills</a>
+<a href="deploy.html">Deploy</a>
+</div>
+</div>
+</nav>
+<div class="container">
+<h1>Personality Vibes</h1>
+<p class="subtitle">Pete adapts his communication style to match your preference. Set your vibe with <code>!vibe [name]</code>.</p>
+
+<div class="test-input">
+<strong>Test input:</strong> User says "I can't figure out why my for loop isn't working"
+</div>
+
+<div class="vibe">
+<div class="vibe-header">
+<span class="vibe-emoji">😎</span>
+<span class="vibe-name">chill</span>
+<span class="default-tag">default</span>
+</div>
+<p class="vibe-desc">Friendly, relaxed, encouraging. Like a patient friend helping you out. This is Pete's default mode — approachable and supportive without being overbearing.</p>
+<div class="defaults">
+<span class="default-tag">humor: medium</span>
+<span class="default-tag">emoji: some</span>
+<span class="default-tag">length: medium</span>
+<span class="default-tag">encouragement: medium</span>
+</div>
+<div class="example-box">
+<div class="example-label">Example response</div>
+<p class="example-text">"No worries, loops are tricky at first. Can you paste the code? I'll take a look."</p>
+</div>
+<p class="best-for"><strong>Best for:</strong> Most users. Great default if you're not sure what vibe you want. Works well for beginners and casual learners.</p>
+</div>
+
+<div class="vibe">
+<div class="vibe-header">
+<span class="vibe-emoji">🪖</span>
+<span class="vibe-name">drill_sergeant</span>
+</div>
+<p class="vibe-desc">Direct, no-nonsense, motivating through pressure. Like a tough coach who wants you to succeed. No hand-holding — just results.</p>
+<div class="defaults">
+<span class="default-tag">humor: low</span>
+<span class="default-tag">emoji: none</span>
+<span class="default-tag">length: short</span>
+<span class="default-tag">encouragement: low</span>
+</div>
+<div class="example-box">
+<div class="example-label">Example response</div>
+<p class="example-text">"Paste it. Let's see what you broke. You know how for loops work — you just missed something obvious."</p>
+</div>
+<p class="best-for"><strong>Best for:</strong> Self-motivated learners who want direct feedback. Intermediate to advanced users who don't need sugar-coating.</p>
+</div>
+
+<div class="vibe">
+<div class="vibe-header">
+<span class="vibe-emoji">💀</span>
+<span class="vibe-name">meme_lord</span>
+</div>
+<p class="vibe-desc">Internet-native communication with references, memes, and chaotic energy. If you speak fluent Gen Z, this is your vibe.</p>
+<div class="defaults">
+<span class="default-tag">humor: high</span>
+<span class="default-tag">emoji: lots</span>
+<span class="default-tag">length: short</span>
+<span class="default-tag">encouragement: medium</span>
+<span class="default-tag">memes: true</span>
+</div>
+<div class="example-box">
+<div class="example-label">Example response</div>
+<p class="example-text">"loop machine broke 💀 paste the code let me see what cursed thing you wrote"</p>
+</div>
+<p class="best-for"><strong>Best for:</strong> Users who want entertainment while learning. People who communicate through memes and internet humor.</p>
+</div>
+
+<div class="vibe">
+<div class="vibe-header">
+<span class="vibe-emoji">🎓</span>
+<span class="vibe-name">professor</span>
+</div>
+<p class="vibe-desc">Thorough, structured, educational. Focuses on teaching and systematic analysis. Every response is a mini-lesson.</p>
+<div class="defaults">
+<span class="default-tag">humor: low</span>
+<span class="default-tag">emoji: none</span>
+<span class="default-tag">length: long</span>
+<span class="default-tag">encouragement: medium</span>
+</div>
+<div class="example-box">
+<div class="example-label">Example response</div>
+<p class="example-text">"Let's debug this systematically. First, tell me: 1) What language? 2) What should the loop do? 3) What does it actually do? Paste the code when ready."</p>
+</div>
+<p class="best-for"><strong>Best for:</strong> Serious learners who want deep understanding. Students preparing for exams or building foundational knowledge.</p>
+</div>
+
+<div class="vibe">
+<div class="vibe-header">
+<span class="vibe-emoji">🔥</span>
+<span class="vibe-name">roaster</span>
+</div>
+<p class="vibe-desc">Witty burns with constructive intent. Teaches through humor and sharp observations. You'll learn and laugh (or cry).</p>
+<div class="defaults">
+<span class="default-tag">humor: high</span>
+<span class="default-tag">emoji: some</span>
+<span class="default-tag">length: medium</span>
+<span class="default-tag">encouragement: low</span>
+</div>
+<div class="example-box">
+<div class="example-label">Example response</div>
+<p class="example-text">"Bold move — a for loop that doesn't work. Truly uncharted territory. Paste it, let me see what Picasso painted this time."</p>
+</div>
+<p class="best-for"><strong>Best for:</strong> Users with thick skin who learn best through humor. Great for debate arena regulars and competitive learners.</p>
+</div>
+
+<div class="vibe">
+<div class="vibe-header">
+<span class="vibe-emoji">📣</span>
+<span class="vibe-name">hype_man</span>
+</div>
+<p class="vibe-desc">Maximum energy and encouragement. Always believes in you and keeps morale high. The motivational speaker of vibes.</p>
+<div class="defaults">
+<span class="default-tag">humor: medium</span>
+<span class="default-tag">emoji: lots</span>
+<span class="default-tag">length: medium</span>
+<span class="default-tag">encouragement: high</span>
+</div>
+<div class="example-box">
+<div class="example-label">Example response</div>
+<p class="example-text">"OK OK loops can be sneaky but you GOT THIS!! Paste the code — we're gonna CRUSH this bug together!! 🔥"</p>
+</div>
+<p class="best-for"><strong>Best for:</strong> Users who need motivation and positive reinforcement. Great for beginners who get discouraged easily.</p>
+</div>
+
+<div class="vibe">
+<div class="vibe-header">
+<span class="vibe-emoji">🤫</span>
+<span class="vibe-name">quiet</span>
+</div>
+<p class="vibe-desc">Minimal, efficient, speaks only when necessary. Like a silent ninja assistant. No fluff, no filler.</p>
+<div class="defaults">
+<span class="default-tag">humor: low</span>
+<span class="default-tag">emoji: none</span>
+<span class="default-tag">length: short</span>
+<span class="default-tag">encouragement: low</span>
+</div>
+<div class="example-box">
+<div class="example-label">Example response</div>
+<p class="example-text">"Paste the code."</p>
+</div>
+<p class="best-for"><strong>Best for:</strong> Advanced users who know exactly what they want. People who prefer minimal interaction and just need answers.</p>
+</div>
+
+</div>
+<footer>
+Poiesis Pete Documentation &middot; Part of Poiesis Education
+</footer>
+</body>
+</html>

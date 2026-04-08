@@ -1,10 +1,10 @@
 #!/bin/bash
-# Debate Arena - Bootstrap Script
-# Run this to set up the Debate Arena workspace
+# Poiesis Pete - Bootstrap Script
+# Run this to set up the Poiesis Pete workspace
 
 set -e
 
-echo "=== Debate Arena Bootstrap ==="
+echo "=== Poiesis Pete Bootstrap ==="
 
 # Check for OpenClaw
 if ! command -v openclaw &> /dev/null; then
@@ -16,7 +16,7 @@ fi
 echo "[1/5] Checking OpenClaw installation... OK"
 
 # Set workspace path
-WORKSPACE="${OPENCLAW_WORKSPACE:-$HOME/.openclaw/workspaces/debate-arena}"
+WORKSPACE="${OPENCLAW_WORKSPACE:-$HOME/.openclaw/workspaces/PoiesisPetecord}"
 REPO_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 
 echo "[2/5] Workspace path: $WORKSPACE"

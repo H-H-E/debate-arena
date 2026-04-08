@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "name": "poiesis-pete",
+  "builds": [
+    { "src": "**/*.html", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/", "dest": "/index.html" },
+    { "src": "/docs", "dest": "/docs/index.html" },
+    { "src": "/docs/(.*)", "dest": "/docs/$1.html" }
+  ]
+}

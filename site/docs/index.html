@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poiesis Pete - Documentation</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:#faf6f0;color:#3d3229;line-height:1.6}
+.container{max-width:900px;margin:0 auto;padding:2rem 1.5rem}
+nav{background:#f0e8d8;border-bottom:2px solid #d4c4a8;padding:1rem 1.5rem;position:sticky;top:0;z-index:100}
+nav .inner{max-width:900px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+nav a{color:#6b5744;text-decoration:none;font-weight:500;padding:.25rem .5rem;border-radius:4px;transition:background .2s}
+nav a:hover{background:#e8dcc8}
+nav .brand{font-weight:700;font-size:1.1rem;color:#3d3229}
+h1{font-size:2rem;color:#3d3229;margin-bottom:.5rem}
+h2{font-size:1.4rem;color:#5a4a3a;margin:2rem 0 1rem;border-bottom:2px solid #e8dcc8;padding-bottom:.5rem}
+.subtitle{color:#7a6a5a;font-size:1.1rem;margin-bottom:2rem}
+.card{background:#fff;border:1px solid #e8dcc8;border-radius:8px;padding:1.25rem;margin-bottom:1rem;transition:box-shadow .2s}
+.card:hover{box-shadow:0 2px 12px rgba(107,87,68,.12)}
+.card h3{margin-bottom:.5rem}
+.card h3 a{color:#5a4a3a;text-decoration:none}
+.card h3 a:hover{text-decoration:underline;color:#8b6914}
+.card p{color:#6b5744;font-size:.95rem}
+.badge{display:inline-block;background:#f0e8d8;color:#6b5744;font-size:.75rem;padding:.15rem .5rem;border-radius:12px;margin-left:.5rem;font-weight:500}
+footer{text-align:center;padding:2rem;color:#9a8a7a;font-size:.85rem;border-top:1px solid #e8dcc8;margin-top:3rem}
+@media(max-width:600px){.container{padding:1rem}h1{font-size:1.5rem}nav .inner{justify-content:center}}
+</style>
+</head>
+<body>
+<nav>
+<div class="inner">
+<span class="brand">Pete Docs</span>
+<div>
+<a href="/">Home</a>
+<a href="commands.html">Commands</a>
+<a href="vibes.html">Vibes</a>
+<a href="skills.html">Skills</a>
+<a href="deploy.html">Deploy</a>
+</div>
+</div>
+</nav>
+<div class="container">
+<h1>Poiesis Pete Documentation</h1>
+<p class="subtitle">Your guide to the community bot for Poiesis Education. Direct, useful, and a little dry.</p>
+<h2>Documentation Pages</h2>
+<div class="card">
+<h3><a href="commands.html">Command Reference</a> <span class="badge">Essential</span></h3>
+<p>Every command Pete supports with syntax, descriptions, and examples. Organized by category: Debate, Profile, Personality, and DM-only commands.</p>
+</div>
+<div class="card">
+<h3><a href="vibes.html">Personality Vibes</a> <span class="badge">7 vibes</span></h3>
+<p>All available personality modes with descriptions, default settings, and example responses. Find the vibe that matches your style.</p>
+</div>
+<div class="card">
+<h3><a href="skills.html">Adding Custom Skills</a> <span class="badge">Extending</span></h3>
+<p>How the skill system works, SKILL.md format, directory structure, and a step-by-step example of creating a new skill.</p>
+</div>
+<div class="card">
+<h3><a href="deploy.html">Deployment Guide</a> <span class="badge">Setup</span></h3>
+<p>Prerequisites, step-by-step setup for local and Android (AndClaw), and troubleshooting common issues.</p>
+</div>
+<h2>Quick Links</h2>
+<div class="card">
+<h3>What is Poiesis Pete?</h3>
+<p>Pete is an AI community bot for the Poiesis Education Discord. He helps with learning, runs debate tournaments, tracks your progress, and adapts his personality to match your vibe. Not a chatbot — a community member who happens to be an AI.</p>
+</div>
+<div class="card">
+<h3>Core Concepts</h3>
+<p><strong>Vibes:</strong> Pete adapts his communication style to your preference. From chill to drill sergeant to meme lord.<br>
+<strong>Memory:</strong> Pete remembers your stats, preferences, and history across sessions.<br>
+<strong>Skills:</strong> Modular capabilities that extend Pete's functionality. Debate arena is the flagship skill.</p>
+</div>
+</div>
+<footer>
+Poiesis Pete Documentation &middot; Part of Poiesis Education
+</footer>
+</body>
+</html>

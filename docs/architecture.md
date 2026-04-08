@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Debate Arena is a Discord-based AI debate system. Kids argue, an AI judge evaluates, and a public leaderboard tracks reputation.
+Poiesis Pete is a Discord-based AI community bot. Kids argue, an AI judge evaluates, and a public leaderboard tracks reputation.
 
 ## Component Stack
 
@@ -41,7 +41,7 @@ Discord Server
 ### Option A: Local Machine (simplest)
 Run OpenClaw locally. Clone this repo as the workspace.
 ```
-git clone <repo> ~/.openclaw/workspaces/debate-arena
+git clone <repo> ~/.openclaw/workspaces/PoiesisPetecord
 openclaw start
 ```
 
@@ -49,7 +49,7 @@ openclaw start
 Deploy to a VPS for 24/7 availability.
 ```
 # On VPS
-git clone <repo> /opt/debate-arena
+git clone <repo> /opt/PoiesisPetecord
 # Set up as systemd service or tmux session
 ```
 

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adding Custom Skills - Poiesis Pete</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:#faf6f0;color:#3d3229;line-height:1.6}
+.container{max-width:900px;margin:0 auto;padding:2rem 1.5rem}
+nav{background:#f0e8d8;border-bottom:2px solid #d4c4a8;padding:1rem 1.5rem;position:sticky;top:0;z-index:100}
+nav .inner{max-width:900px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+nav a{color:#6b5744;text-decoration:none;font-weight:500;padding:.25rem .5rem;border-radius:4px;transition:background .2s}
+nav a:hover{background:#e8dcc8}
+nav .brand{font-weight:700;font-size:1.1rem;color:#3d3229}
+h1{font-size:2rem;color:#3d3229;margin-bottom:.5rem}
+h2{font-size:1.3rem;color:#5a4a3a;margin:2rem 0 1rem;border-bottom:2px solid #e8dcc8;padding-bottom:.5rem}
+h3{font-size:1.1rem;color:#5a4a3a;margin:1.25rem 0 .5rem}
+.subtitle{color:#7a6a5a;font-size:1.05rem;margin-bottom:1.5rem}
+.card{background:#fff;border:1px solid #e8dcc8;border-radius:8px;padding:1.25rem;margin-bottom:1rem}
+code{background:#f0e8d8;padding:.15rem .4rem;border-radius:4px;font-family:'SF Mono',Monaco,Consolas,monospace;font-size:.9rem}
+pre{background:#f0e8d8;border:1px solid #d4c4a8;border-radius:6px;padding:1rem;overflow-x:auto;margin:.75rem 0;font-family:'SF Mono',Monaco,Consolas,monospace;font-size:.85rem;line-height:1.5}
+pre code{background:none;padding:0}
+ul{margin:.5rem 0 .5rem 1.5rem}
+li{margin-bottom:.4rem}
+.tip{background:#e8f4e8;border-left:4px solid #6a9a6a;padding:.75rem 1rem;border-radius:0 6px 6px 0;margin:1rem 0;font-size:.95rem}
+.tree{font-family:'SF Mono',Monaco,Consolas,monospace;font-size:.85rem;background:#fff;border:1px solid #e8dcc8;border-radius:6px;padding:1rem;margin:.75rem 0}
+footer{text-align:center;padding:2rem;color:#9a8a7a;font-size:.85rem;border-top:1px solid #e8dcc8;margin-top:3rem}
+@media(max-width:600px){.container{padding:1rem}h1{font-size:1.5rem}nav .inner{justify-content:center}pre{padding:.75rem;font-size:.8rem}}
+</style>
+</head>
+<body>
+<nav>
+<div class="inner">
+<span class="brand">Pete Docs</span>
+<div>
+<a href="/">Home</a>
+<a href="commands.html">Commands</a>
+<a href="vibes.html">Vibes</a>
+<a href="skills.html">Skills</a>
+<a href="deploy.html">Deploy</a>
+</div>
+</div>
+</nav>
+<div class="container">
+<h1>Adding Custom Skills</h1>
+<p class="subtitle">Extend Pete with new capabilities. The skill system is modular by design.</p>
+
+<h2>How the Skill System Works</h2>
+<div class="card">
+<p>Pete's capabilities are organized as <strong>skills</strong>. Each skill is a self-contained folder that tells Pete what to do and when to do it. When a new skill is added to the <code>skills/</code> directory, Pete automatically knows about it.</p>
+<p style="margin-top:.75rem">Skills are activated by:</p>
+<ul>
+<li><strong>Commands</strong> — User types <code>!commandname</code></li>
+<li><strong>Context</strong> — Messages in specific channels (e.g., <code>#debate-arena</code>)</li>
+<li><strong>Always-on</strong> — Skills like memory that run on every interaction</li>
+</ul>
+</div>
+
+<h2>Directory Structure</h2>
+<div class="tree">
+skills/
+  your-skill-name/
+    SKILL.md          -- What this skill does, when to activate
+    README.md         -- Human-readable documentation
+    prompts/          -- (optional) System prompts for the LLM
+      main.md
+    data/             -- (optional) Static data files
+      items.json
+</div>
+<div class="tip">The only required file is <code>SKILL.md</code>. Everything else is optional depending on the skill's complexity.</p>
+
+<h2>SKILL.md Format</h2>
+<div class="card">
+<p>The SKILL.md file is the heart of every skill. It uses YAML frontmatter and markdown body:</p>
+<pre><code>---
+name: skill-name
+description: 'Short description of what this skill does.'
+triggers:
+  - !commandname
+  - keyword in messages
+  - channel: #specific-channel
+---
+
+## When to Activate
+
+Describe when Pete should load this skill.
+
+## Steps
+
+1. First step
+2. Second step
+3. Output format
+
+## Commands
+
+List any commands this skill provides.
+
+## Output
+
+Describe the expected output format.</code></pre>
+</div>
+
+<h2>Example: Creating a Quiz Skill</h2>
+<p style="color:#6b5744;margin-bottom:1rem">Let's walk through creating a skill that lets users take programming quizzes.</p>
+
+<div class="card">
+<h3>Step 1: Create the directory</h3>
+<pre><code>mkdir -p skills/quiz/prompts
+mkdir -p skills/quiz/data</code></pre>
+</div>
+
+<div class="card">
+<h3>Step 2: Create SKILL.md</h3>
+<pre><code>---
+name: quiz
+description: 'Programming quizzes. Test your knowledge with multiple choice and code challenges.'
+triggers:
+  - !quiz
+  - !quiz [topic]
+  - !quiz [topic] [difficulty]
+---
+
+## When to Activate
+
+User sends !quiz or asks for a quiz/practice problem.
+
+## Commands
+
+!quiz              -- Random quiz on user's preferred language
+!quiz python       -- Python-specific quiz
+!quiz js easy      -- JavaScript quiz, easy difficulty
+!quiz next         -- Next question in current quiz session
+
+## Steps
+
+1. Check user's lang preference from memory
+2. Load appropriate quiz from data/quizzes.json
+3. Present question with 4 options (A/B/C/D)
+4. Wait for answer
+5. Respond with correct/wrong + explanation
+6. Track score in session
+
+## Output Format
+
+**Question X of Y**
+
+[Question text]
+
+A) [option]
+B) [option]
+C) [option]
+D) [option]
+
+Reply with A, B, C, or D</code></pre>
+</div>
+
+<div class="card">
+<h3>Step 3: Create the quiz data</h3>
+<pre><code>// skills/quiz/data/quizzes.json
+{
+  "python": {
+    "easy": [
+      {
+        "question": "What does print() do?",
+        "options": [
+          "Reads input",
+          "Outputs text",
+          "Creates a file",
+          "Defines a function"
+        ],
+        "answer": "B",
+        "explanation": "print() outputs text to the console."
+      }
+    ]
+  }
+}</code></pre>
+</div>
+
+<div class="card">
+<h3>Step 4: (Optional) Add a system prompt</h3>
+<pre><code><!-- skills/quiz/prompts/main.md -->
+# Quiz Skill Prompt
+
+You are a quiz master. Be encouraging but educational.
+When a user answers:
+- If correct: Brief congratulations + short explanation
+- If wrong: Gentle correction + explanation of the right answer
+Keep responses concise. Track score across the session.</code></pre>
+</div>
+
+<div class="card">
+<h3>Step 5: Test it</h3>
+<pre><code>!quiz python easy</code></pre>
+<p style="margin-top:.5rem;color:#6b5744">Pete should respond with a quiz question. If not, check that:</p>
+<ul>
+<li>The <code>skills/quiz/</code> folder is in the right place</li>
+<li><code>SKILL.md</code> has valid frontmatter (starts and ends with <code>---</code>)</li>
+<li>The triggers in <code>SKILL.md</code> match your command</li>
+</ul>
+</div>
+
+<h2>Existing Skills</h2>
+<div class="card">
+<table style="width:100%;font-size:.95rem">
+<tr><td><strong>memory</strong></td><td>User profiles, preferences, stats. Always-on.</td></tr>
+<tr><td><strong>judge</strong></td><td>Debate evaluation and verdicts. Triggered by !judge.</td></tr>
+<tr><td><strong>heckler</strong></td><td>Live commentary during debates. Context-activated.</td></tr>
+<tr><td><strong>factcheck</strong></td><td>Claim verification. Triggered by !factcheck.</td></tr>
+<tr><td><strong>debate-starter</strong></td><td>Formats debate topics. Triggered by !debate.</td></tr>
+<tr><td><strong>leaderboard</strong></td><td>Tracks wins, streaks, titles. Context-activated.</td></tr>
+</table>
+</div>
+
+<h2>Tips</h2>
+<div class="card">
+<ul>
+<li>Keep skills focused. One skill, one responsibility.</li>
+<li>Use the <code>triggers</code> field to define activation conditions clearly.</li>
+<li>Test with <code>!commandname</code> before assuming it works.</li>
+<li>Check the logs if a skill doesn't activate — Pete logs skill loading.</li>
+<li>Skills can reference other skills. The memory skill is used by almost everything.</li>
+</ul>
+</div>
+
+</div>
+<footer>
+Poiesis Pete Documentation &middot; Part of Poiesis Education
+</footer>
+</body>
+</html>

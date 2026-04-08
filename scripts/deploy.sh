@@ -39,7 +39,7 @@ openclaw channels add --channel discord --token "$DISCORD_BOT_TOKEN" --name "Poi
 echo ""
 
 # Step 3: Create the agent
-WORKSPACE="$HOME/.openclaw/agents/debate-arena/agent/workspace"
+WORKSPACE="$HOME/.openclaw/agents/PoiesisPetecord/agent/workspace"
 
 echo "🤖 Creating Pete agent..."
 openclaw agents add pete \
@@ -50,8 +50,8 @@ echo ""
 
 # Step 4: Sync from git
 echo "📁 Syncing skills from git..."
-if [ -d "$HOME/codex-mega-git/debate-arena" ]; then
-    cp -r "$HOME/codex-mega-git/debate-arena/prompts/"* "$WORKSPACE/skills/debate-arena/" 2>/dev/null || true
+if [ -d "$HOME/codex-mega-git/PoiesisPetecord" ]; then
+    cp -r "$HOME/codex-mega-git/PoiesisPetecord/prompts/"* "$WORKSPACE/skills/debate-arena/" 2>/dev/null || true
     echo "  ✅ Synced"
 else
     echo "  ⚠️  Git repo not found, using existing files"
@@ -59,14 +59,14 @@ fi
 echo ""
 
 # Step: Create memory directories
-WORKSPACE="$HOME/.openclaw/agents/debate-arena/agent/workspace"
+WORKSPACE="$HOME/.openclaw/agents/PoiesisPetecord/agent/workspace"
 MEMORY_DIR="$WORKSPACE/memory"
 TEMPLATE_DIR="$MEMORY_DIR/templates"
 mkdir -p "$MEMORY_DIR/users"
 mkdir -p "$TEMPLATE_DIR"
 if [ ! -f "$TEMPLATE_DIR/new-user.json" ]; then
     cp "$(dirname "$0")/../memory/templates/new-user.json" "$TEMPLATE_DIR/" 2>/dev/null || \
-    cp "$HOME/codex-mega-git/debate-arena/memory/templates/new-user.json" "$TEMPLATE_DIR/" 2>/dev/null || \
+    cp "$HOME/codex-mega-git/PoiesisPetecord/memory/templates/new-user.json" "$TEMPLATE_DIR/" 2>/dev/null || \
     echo "  ⚠️  Could not copy new-user.json template"
 fi
 echo "  ✅ Memory directories ready"

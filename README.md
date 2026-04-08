@@ -1,150 +1,61 @@
-# Debate Arena
+# Poiesis Pete 🦞
 
-A Discord-based AI debate arena where kids argue, get judged by a sarcastic AI moderator, and build a public reputation.
+A modular Discord community bot for Poiesis Education. Adapts to each user's personality, age, and learning style.
 
-## Mental Model
+## Features
 
-```
-kid = director
-agent = intern with ADHD but infinite stamina
-```
+**Debate Arena** — AI-moderated debates with judging, roasting, fact-checking, and chaos mode.
 
-Not "chat with AI." A tiny televised court run by an overqualified goblin.
+**Per-User Memory** — Pete remembers your name, preferences, skill level, and adapts his tone.
 
-## Core Loop
+**7 Personality Vibes** — chill, drill sergeant, meme lord, professor, roaster, hype man, quiet.
 
-```
-1. Kid gives topic  →  !debate "Is cereal soup?"
-2. Sides form       →  !join A / !join B
-3. People argue     →  normal chat in thread
-4. Judge summoned   →  !judge
-5. Verdict lands    →  winner, reasoning, roasts, score
-6. Leaderboard      →  public reputation, titles, streaks
-```
-
-## Channels
-
-| Channel         | Purpose                          |
-|-----------------|----------------------------------|
-| #debate-arena   | Start and run debates            |
-| #fact-check     | Quick claim verification         |
-| #leaderboard    | Wins, losses, streaks, titles    |
-| #court-records  | Archive of best debates/verdicts |
+**DM Support** — Private conversations, personal progress tracking, safe space to ask questions.
 
 ## Commands
 
-```
-!debate "topic"              Start a new debate
-!debate "topic" mode=strict  Start in strict mode
-!debate "topic" mode=roast   Start in roast mode
-!join A                      Join Side A
-!join B                      Join Side B
-!judge                       Judge the current debate
-!factcheck "claim"           Fact-check a statement
-!rematch                     Replay a previous debate
-!appeal                      Challenge an old verdict
-```
+| Command | What it does |
+|---------|-------------|
+| !debate [topic] | Start a debate |
+| !judge [mode] | Judge a debate (casual/strict/roast/chaos) |
+| !factcheck [claim] | Check a claim |
+| !me | View your profile |
+| !prefs | View/set personality preferences |
+| !vibe [name] | Set your personality vibe |
+| !vibes | List available vibes |
+| !forgetme | Delete your profile |
+| !help | Show all commands |
 
-## Debate Modes
+## Deploy
 
-### Casual (default)
-Weights: 25% clarity, 20% responsiveness, 20% originality, 20% humor, 15% evidence
+1. Create a Discord bot at discord.com/developers
+2. Clone this repo on your server or phone (AndClaw)
+3. Run:
 
-### Strict
-Weights: 30% evidence, 25% logic, 20% rebuttal quality, 15% clarity, 10% style
-
-### Roast
-Still picks a real winner, but comedic framing is the point.
-
-### Chaos
-Agent injects random constraints mid-debate.
+export DISCORD_BOT_TOKEN='your_token'
+bash scripts/deploy.sh
+openclaw gateway start
 
 ## Architecture
 
-```
-agent-discord-skills   → Discord IO (send, read, threads)
-agent-memory           → Factual continuity (users, verdicts, history)
-chitin                 → Personality persistence (judge stays recognizable)
-community-mod-pack     → Summaries, soft moderation, weekly reports
-agent-council          → Multi-agent roles (Judge, Heckler, Fact-Checker)
-```
+OpenClaw agent with modular skills. Each skill is a folder in skills/ with a SKILL.md.
 
-## Version Roadmap
+skills/
+├── debate-arena/     AI judging, roasting, fact-checking
+└── memory/           Per-user profiles, personality vibes, DM behavior
 
-### v1
-- `!debate`, `!join`, `!judge`, `!factcheck`
-- Scoreboard
-- One thread per debate
+## Adding Skills
 
-### v2
-- Roast mode, strict mode
-- Heckler interjections
-- Weekly report
-- Leaderboard roles
+mkdir skills/my-skill
+echo '---
+name: my-skill
+description: What this does
+---
 
-### v3
-- Audience voting
-- Reaction-based crowd scoring
-- Rematches, tournaments
-- Theme nights
-- Archive summaries
+# My Skill
 
-## Repo Structure
+Content here.' > skills/my-skill/SKILL.md
 
-```
-debate-arena/
-├── README.md                  ← You are here
-├── SOUL.md                    ← Judge agent soul
-├── IDENTITY.md                ← Agent identity
-├── AGENTS.md                  ← All agent roles defined
-├── TOOLS.md                   ← Tool configuration
-├── MEMORY.md                  ← Persistent memory schema
-├── prompts/
-│   ├── judge.md               ← Judge system prompt
-│   ├── judge-strict.md        ← Strict mode prompt
-│   ├── judge-roast.md         ← Roast mode prompt
-│   ├── judge-chaos.md         ← Chaos mode prompt
-│   ├── heckler.md             ← Heckler/commentator prompt
-│   ├── factcheck.md           ← Fact-checker prompt
-│   ├── debate-formatter.md    ← Format rough ideas into debate structure
-│   └── weekly-summary.md      ← Weekly court report prompt
-├── skills/
-│   ├── judge/                 ← Judge skill
-│   ├── heckler/               ← Heckler skill
-│   ├── factcheck/             ← Fact-check skill
-│   ├── debate-starter/        ← Debate initialization skill
-│   └── leaderboard/           ← Scoring and titles skill
-├── docs/
-│   ├── architecture.md        ← Technical architecture
-│   ├── antitoxicity.md        ← Moderation rules
-│   └── event-formats.md       ← Weekly event formats
-└── scripts/
-    └── bootstrap.sh           ← Setup script
-```
+## License
 
-## Anti-Toxicity
-
-Roast arguments, not bodies.
-Roast confidence, not vulnerability.
-Roast contradictions, not identity.
-
-The judge can say: "Side A argued like the source was revealed to them in a dream."
-The judge should not say: anything about appearance, race, sexuality, disability, mental health, or personal life.
-
-## Setup
-
-See [docs/architecture.md](docs/architecture.md) for deployment instructions.
-
-## Why This Works
-
-Kids don't say "let me use an AI agent."
-They say "I want to make something cool."
-
-So the agent hides behind creation, competition, and curiosity.
-
-The deeper point: kids using agents early aren't just learning faster. They're learning:
-- how to decompose problems
-- how to supervise systems
-- how to think in loops instead of steps
-
-Basically: how to think like a CTO at age 12.
+MIT

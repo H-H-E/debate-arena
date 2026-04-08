@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poiesis Pete — The Discord Bot That Remembers You</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#F5F0E8;color:#8B7355;line-height:1.6}
+a{color:#FF6B35;text-decoration:none;transition:opacity .2s}
+a:hover{opacity:.8}
+h1,h2,h3{color:#5C4A32}
+section{padding:4rem 1.25rem}
+.container{max-width:900px;margin:0 auto}
+
+/* NAV */
+nav{background:#F5F0E8;border-bottom:1px solid #D4C5A9;padding:.75rem 1.25rem;position:sticky;top:0;z-index:10}
+nav .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+nav .logo{font-weight:700;color:#5C4A32;font-size:1.1rem}
+nav ul{list-style:none;display:flex;gap:1rem;flex-wrap:wrap}
+nav ul li a{color:#8B7355;font-size:.9rem}
+nav ul li a:hover{color:#FF6B35}
+
+/* HERO */
+#hero{text-align:center;padding:5rem 1.25rem 4rem}
+#hero h1{font-size:2.5rem;margin-bottom:.5rem}
+#hero .tagline{font-size:1.25rem;color:#FF6B35;font-weight:600;margin-bottom:1rem}
+#hero .sub{max-width:600px;margin:0 auto 2rem;font-size:1rem}
+.cta-btn{display:inline-block;background:#FF6B35;color:#fff;padding:.75rem 2rem;border-radius:6px;font-weight:600;font-size:1rem;transition:transform .2s,box-shadow .2s}
+.cta-btn:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(255,107,53,.35);opacity:1}
+
+/* SECTION TITLES */
+.section-title{text-align:center;font-size:1.75rem;margin-bottom:2rem}
+
+/* FEATURES */
+.features{display:grid;grid-template-columns:1fr;gap:1.25rem}
+.feature-card{background:#E8DFD0;border-radius:8px;padding:1.5rem;transition:transform .2s,box-shadow .2s}
+.feature-card:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(92,74,50,.12)}
+.feature-card h3{margin-bottom:.5rem;font-size:1.15rem}
+
+/* COMMANDS TABLE */
+.cmd-table{width:100%;border-collapse:collapse}
+.cmd-table th,.cmd-table td{text-align:left;padding:.6rem .75rem;border-bottom:1px solid #D4C5A9;font-size:.9rem}
+.cmd-table th{color:#5C4A32;font-weight:600;background:#E8DFD0}
+.cmd-table code{background:#D4C5A9;padding:.15rem .4rem;border-radius:3px;font-size:.85rem;white-space:nowrap}
+
+/* VIBES */
+.vibes{display:grid;grid-template-columns:1fr;gap:1rem}
+.vibe-card{background:#E8DFD0;border-radius:8px;padding:1.25rem;text-align:center;transition:transform .2s}
+.vibe-card:hover{transform:scale(1.03)}
+.vibe-card .emoji{font-size:2rem;margin-bottom:.35rem}
+.vibe-card h3{font-size:1rem;margin-bottom:.25rem}
+.vibe-card p{font-size:.85rem}
+
+/* DEPLOY */
+.steps{display:grid;grid-template-columns:1fr;gap:1.25rem}
+.step{background:#E8DFD0;border-radius:8px;padding:1.25rem}
+.step h3{margin-bottom:.5rem}
+.step pre{background:#5C4A32;color:#F5F0E8;padding:.75rem;border-radius:6px;overflow-x:auto;font-size:.8rem;line-height:1.5;margin-top:.5rem}
+
+/* FOOTER */
+footer{background:#5C4A32;color:#D4C5A9;text-align:center;padding:2rem 1.25rem;font-size:.9rem}
+footer a{color:#FF6B35}
+
+/* RESPONSIVE */
+@media(min-width:600px){
+  #hero h1{font-size:3rem}
+  .features{grid-template-columns:repeat(3,1fr)}
+  .vibes{grid-template-columns:repeat(3,1fr)}
+  .steps{grid-template-columns:repeat(3,1fr)}
+}
+@media(min-width:900px){
+  .vibes{grid-template-columns:repeat(4,1fr)}
+  section{padding:5rem 1.5rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="logo">🦞 Poiesis Pete</div>
+    <ul>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#commands">Commands</a></li>
+      <li><a href="#vibes">Vibes</a></li>
+      <li><a href="#deploy">Deploy</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section id="hero">
+  <h1>Poiesis Pete 🦞</h1>
+  <p class="tagline">The Discord bot that remembers who you are</p>
+  <p class="sub">A modular community bot for Poiesis Education. Adapts to each user's personality, age, and learning style.</p>
+  <a href="#deploy" class="cta-btn">Deploy Pete &rarr;</a>
+</section>
+
+<section id="features">
+  <div class="container">
+    <h2 class="section-title">Features</h2>
+    <div class="features">
+      <div class="feature-card">
+        <h3>🎯 Debate Arena</h3>
+        <p>AI-moderated debates with judging, roasting, fact-checking, and chaos mode.</p>
+      </div>
+      <div class="feature-card">
+        <h3>🧠 Remembers You</h3>
+        <p>Per-user memory. Pete adapts his tone, difficulty, and humor to each person.</p>
+      </div>
+      <div class="feature-card">
+        <h3>🎭 7 Vibes</h3>
+        <p>chill, drill sergeant, meme lord, professor, roaster, hype man, quiet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="commands" style="background:#E8DFD0">
+  <div class="container">
+    <h2 class="section-title">Commands</h2>
+    <table class="cmd-table">
+      <thead><tr><th>Command</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><code>!debate [topic]</code></td><td>Start a debate</td></tr>
+        <tr><td><code>!judge [mode]</code></td><td>Judge a debate</td></tr>
+        <tr><td><code>!factcheck [claim]</code></td><td>Check a claim</td></tr>
+        <tr><td><code>!me</code></td><td>View your profile</td></tr>
+        <tr><td><code>!prefs</code></td><td>Personality settings</td></tr>
+        <tr><td><code>!vibe [name]</code></td><td>Set your vibe</td></tr>
+        <tr><td><code>!forgetme</code></td><td>Delete your data</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="vibes">
+  <div class="container">
+    <h2 class="section-title">7 Vibes</h2>
+    <div class="vibes">
+      <div class="vibe-card"><div class="emoji">😌</div><h3>Chill</h3><p>Friendly, relaxed, encouraging</p></div>
+      <div class="vibe-card"><div class="emoji">🪖</div><h3>Drill Sergeant</h3><p>Direct, no-nonsense, motivating</p></div>
+      <div class="vibe-card"><div class="emoji">🤡</div><h3>Meme Lord</h3><p>Internet humor, chaotic energy</p></div>
+      <div class="vibe-card"><div class="emoji">🎓</div><h3>Professor</h3><p>Thorough, precise, structured</p></div>
+      <div class="vibe-card"><div class="emoji">🔥</div><h3>Roaster</h3><p>Witty burns, constructive criticism</p></div>
+      <div class="vibe-card"><div class="emoji">📣</div><h3>Hype Man</h3><p>Maximum encouragement, all energy</p></div>
+      <div class="vibe-card"><div class="emoji">🤫</div><h3>Quiet</h3><p>Minimal, efficient, only when needed</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="deploy">
+  <div class="container">
+    <h2 class="section-title">Deploy Pete</h2>
+    <div class="steps">
+      <div class="step">
+        <h3>1. Clone</h3>
+        <pre>git clone https://github.com/poiesis-edu/PoiesisPetecord.git
+cd PoiesisPetecord</pre>
+      </div>
+      <div class="step">
+        <h3>2. Configure</h3>
+        <pre>cp .env.example .env
+# Add your DISCORD_TOKEN and OPENAI_API_KEY</pre>
+      </div>
+      <div class="step">
+        <h3>3. Run</h3>
+        <pre>npm install
+npm start</pre>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:2rem"><a href="https://github.com/poiesis-edu/PoiesisPetecord" class="cta-btn">View on GitHub &rarr;</a></p>
+  </div>
+</section>
+
+<footer>
+  <p>Built for <strong>Poiesis Education</strong></p>
+  <p style="margin-top:.5rem"><a href="https://github.com/poiesis-edu/PoiesisPetecord">GitHub</a></p>
+</footer>
+
+</body>
+</html>
